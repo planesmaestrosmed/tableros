@@ -52,7 +52,7 @@ footer{padding:4px 15px;color:#76858e;font-size:11px}#apiKey{width:210px}.techni
  <button id="capturaPNG" class="ghost" disabled title="Encuadra todas las cuencas y captura el mapa y todas las tablas">Descargar captura PNG</button>
  <button id="exportarPDF" class="ghost" disabled title="Genera un PDF con mapa encuadrado en todas las cuencas y tablas completas">Exportar reporte PDF</button>
  <button id="limpiar" class="ghost" disabled>Limpiar</button>
- <details class="technical"><summary style="cursor:pointer;font-size:12px;color:#536978">Conexión / API Key (opcional)</summary><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px"><input id="apiKey" type="password" aria-label="API Key opcional" placeholder="API Key (si se requiere)"><button id="conectar" class="smallbtn secondary">Reconectar</button></div></details>
+ <details class="technical"><summary style="cursor:pointer;font-size:12px;color:#536978">Conexión / Web Map / API Key</summary><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px"><input id="webmapId" type="text" aria-label="ID del Web Map" title="ID de 32 caracteres del Web Map" placeholder="ID de Web Map" style="width:300px"><input id="apiKey" type="password" aria-label="API Key opcional" placeholder="API Key (si se requiere)"><button id="conectar" class="smallbtn secondary">Reconectar</button></div></details>
 </div>
 <div id="selectionBar" aria-live="polite"><span class="selectionlabel">Cuencas agregadas:</span><span id="chips" class="muted">Ninguna. Seleccione una cuenca y pulse «Añadir cuenca», o consulte una directamente.</span></div>
 <div id="status" role="status">Iniciando aplicación...</div>
@@ -87,17 +87,17 @@ footer{padding:4px 15px;color:#76858e;font-size:11px}#apiKey{width:210px}.techni
   <div class="info">Las superficies se presentan en metros cuadrados (m²) y se calculan geométricamente sobre la cuenca y Cuencas_Divipola. El «área dentro de la cuenca» es el área de la intersección geométrica entre la unidad territorial y cada cuenca; no es necesariamente su área total. Los registros repetidos de una misma unidad se unen geométricamente para evitar doble conteo cuando el procesamiento es posible. Las cuencas homónimas se diferencian por <code>FID_R</code>. En consultas múltiples, la suma de áreas de cuencas no representa el área de su unión si se superponen.</div>
  </div>
 </div>
-<footer>Web Map Social: 9426dc89357e4950acab7819794e9f62 · Requiere Internet y autorización de ArcGIS Online si las capas son privadas. Excel numérico (.xlsx) y CSV con coma decimal.</footer>
+<footer>Web Map Social configurable desde Conexión · Consulta de barrios y comunas · Requiere Internet y autorización de ArcGIS Online si las capas son privadas. Excel numérico (.xlsx) y CSV con coma decimal.</footer>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>
 require([
  'esri/config','esri/WebMap','esri/views/MapView','esri/Graphic','esri/layers/GraphicsLayer','esri/geometry/geometryEngine'
 ],function(esriConfig,WebMap,MapView,Graphic,GraphicsLayer,geometryEngine){
 'use strict';
-const MAP_ID='8c5f74e88d9241e881bd64b3ac8fcbc6';
+const MAP_ID='9426dc89357e4950acab7819794e9f62'; // Valor inicial; se puede cambiar desde Conexión / Web Map
 // Introduzca aquí SOLO una API Key de navegador con permisos y dominios limitados.
 // Si está vacía, puede suministrarla temporalmente desde el panel Conexión.
-const API_KEY_AUTORIZADA='AAPTaaqBNHDjiYhsP7ucuEdIU5w..aTU2KZTQ6FX9OLQdEIPnxZ70SgkAXmgwbnlFFbeAiE9LRVlNNIu5sZfpVjvOg9h3fh2uNNKSfDxANc0bi6wFtjpcSD-wzftrUOKUDWqOF88CJJ0snMNufx4MViOVy2KYhbTGuhyAhYnma-Gzyu_zNjCWrGbDosWRTzR-o4PXiDy-TCrDmFC_-oz9r5Mvu5XK77l7rNAfpLEqOF08iPD1K80Z2SRUbpkNPj0TtkyDrrbZwXOSFtWlXANsrhY9aE__DjLpA8-RNUmLtayTBw..AT1_WvyQbsBp';
+const API_KEY_AUTORIZADA='AAPTazOdANQ5hjM1Y6u1DkzRU-w..a0ffESg-T5YVouXYiShZeLLUUdU1_GNi86PF3qroPQuEXEXdT1UUD-FgWx5v_TcFjETsrAuRKetYnqsrN-biLeOdcXHl-Zx1dlXDaBTG1nYrsMqZX-i7_7sZt4dYbrVMtJpQdZ08rUluzxL9JX6SV6cgBLJhjqyn6mDIVmoUTI1v70Ie47cIQdLJuUQhu-qTckmy6Ala4ELwG4181IpZTYKNJCsKn78sRccjgie4PmBOuva2bs56MDocfF-xPM84l3WTDgPZDPK-YnzbIA..AT1_WvyQbsBp';
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2});
 let webmap=null,view=null,cuencasLayer=null,territoryLayer=null,overlay=null,originalBasemap=null;
@@ -152,8 +152,10 @@ function aggregate(features,basinGeom){
  for(const f of features){if(!f.geometry){sinInterseccion++;continue;}let part=null;try{part=geometryEngine.intersect(f.geometry,basinGeom);}catch(e){console.warn('Error de intersección',e);sinInterseccion++;continue;}if(!part||part.type!=='polygon'||areaM2(part)<=0){sinInterseccion++;continue;}
   const a=f.attributes||{};const mpio=clean(value(a,fields.municipio));const comuna=clean(value(a,fields.comuna));const barrio=clean(value(a,fields.barrio));const vereda=clean(value(a,fields.vereda));const cb=clean(value(a,fields.codB));const cv=clean(value(a,fields.codV));
   const municipioKey=normalize(mpio);
-  const entries=[['Municipios',mpio,municipioKey],['Comunas',comuna,municipioKey+'|'+normalize(comuna)],['Barrios',barrio,municipioKey+'|'+normalize(cb||barrio)],['Veredas',vereda,municipioKey+'|'+normalize(cv||vereda)]];
-  for(const [kind,name,key]of entries){if(!name)continue;let rec=groups[kind].get(key);if(!rec){rec={nombre:name,municipio:mpio,area:0,estimated:false,geomParts:[],nRegistros:0};groups[kind].set(key,rec);}rec.geomParts.push(part);rec.nRegistros++;}
+  // Conservar la comuna en barrios para detectar homónimos, cruces urbanos-rurales
+  // y asociaciones no concordantes sin perder los registros ni su área.
+  const entries=[['Municipios',mpio,municipioKey],['Comunas',comuna,municipioKey+'|'+normalize(comuna)],['Barrios',barrio,municipioKey+'|'+normalize(comuna)+'|'+normalize(cb||barrio)],['Veredas',vereda,municipioKey+'|'+normalize(cv||vereda)]];
+  for(const [kind,name,key]of entries){if(!name)continue;let rec=groups[kind].get(key);if(!rec){rec={nombre:name,municipio:mpio,comuna:kind==='Barrios'?comuna:'',area:0,estimated:false,geomParts:[],nRegistros:0};groups[kind].set(key,rec);}rec.geomParts.push(part);rec.nRegistros++;}
  }
  let estimatedCount=0;for(const g of Object.values(groups))for(const rec of g.values()){const r=combineAreas(rec.geomParts);rec.area=r.area;rec.estimated=r.estimated;if(r.estimated)estimatedCount++;delete rec.geomParts;}
  return{groups,sinInterseccion,estimatedCount};
@@ -189,17 +191,19 @@ function renderChips(){const chips=$('chips');chips.innerHTML='';if(!selection.s
 function addSelection(){if(processing)return;const id=$('cuenca').value;if(!id){status('Seleccione una cuenca del listado.',true);return;}const c=cuencas.find(x=>String(x.id)===id);if(!c){status('La cuenca no se encontró en el listado.',true);return;}if(!selection.has(id)){selection.set(id,c);clearReports();renderChips();}status(selection.size+' cuenca(s) seleccionada(s). Puede añadir más o consultar ahora.');}
 function resetSelection(){if(processing)return;selection.clear();renderChips();clearReports();$('cuenca').value='';$('filtrarCuencas').value='';displayOptions();status('Selección y resultados limpiados.');}
 function tableFor(kind,groups,basinArea){
- const rows=unidadesOrdenadas(kind,groups);
- let s=`<section><div class="section-head"><h3>${kind}</h3><span class="count">${rows.length} unidades</span></div><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Municipio</th><th class="num">Área dentro de cuenca (m²)</th><th class="num">% cuenca</th></tr></thead><tbody>`;
+ const rows=unidadesOrdenadas(kind,groups),barrio=kind==='Barrios',nCols=barrio?5:4;
+ let s=`<section><div class="section-head"><h3>${kind}</h3><span class="count">${rows.length} unidades</span></div><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Municipio</th>${barrio?'<th>Comuna</th>':''}<th class="num">Área dentro de cuenca (m²)</th><th class="num">% cuenca</th></tr></thead><tbody>`;
  let prevMunicipio=null;
  for(const r of rows){
   if(kind!=='Municipios'&&normalize(r.municipio)!==normalize(prevMunicipio)){
-   s+=`<tr class="municipal-group"><td colspan="4">Municipio: ${esc(r.municipio||'No identificado')}</td></tr>`;
+   s+=`<tr class="municipal-group"><td colspan="${nCols}">Municipio: ${esc(r.municipio||'No identificado')}</td></tr>`;
    prevMunicipio=r.municipio;
   }
-  s+=`<tr><td>${esc(r.nombre)}${r.estimated?' *':''}</td><td>${esc(r.municipio)}</td><td class="num">${nf.format(r.area)}</td><td class="num">${nf.format(basinArea?100*r.area/basinArea:0)}%</td></tr>`;
+  s+=`<tr><td>${esc(r.nombre)}${r.estimated?' *':''}</td><td>${esc(r.municipio)}</td>`;
+  if(barrio)s+=`<td>${esc(r.comuna||'—')}</td>`;
+  s+=`<td class="num">${nf.format(r.area)}</td><td class="num">${nf.format(basinArea?100*r.area/basinArea:0)}%</td></tr>`;
  }
- if(!rows.length)s+='<tr><td colspan="4">Sin unidades que cumplan el área mínima seleccionada</td></tr>';
+ if(!rows.length)s+=`<tr><td colspan="${nCols}">Sin unidades que cumplan el área mínima seleccionada</td></tr>`;
  return s+'</tbody></table></div></section>';
 }
 function renderReports(){
@@ -261,7 +265,9 @@ async function connect(){if(processing)return;processing=true;$('conectar').disa
  try{
  esriConfig.apiKey=$('apiKey').value.trim()||API_KEY_AUTORIZADA||undefined;
  if(view){view.destroy();view=null;}
- webmap=new WebMap({portalItem:{id:MAP_ID,portal:{url:'https://www.arcgis.com'}}});await webmap.load();await webmap.loadAll();
+ const selectedMapId=$('webmapId').value.trim();
+ if(!/^[0-9a-f]{32}$/i.test(selectedMapId))throw Error('Introduzca un Web Map ID válido (32 caracteres hexadecimales).');
+ webmap=new WebMap({portalItem:{id:selectedMapId,portal:{url:'https://www.arcgis.com'}}});await webmap.load();await webmap.loadAll();
  const layers=flatten(webmap).map(x=>x.layer);console.info('Capas encontradas:',layers.map(l=>({titulo:l.title,tipo:l.type,campos:l.fields?.map(f=>f.name)})));
  cuencasLayer=namedFeature(layers,'Cuencas');
  territoryLayer=namedFeature(layers,'Cuencas_Divipola');
@@ -345,16 +351,16 @@ function allDetailRows(){
   let written=0;
   for(const kind of Object.keys(r.data.groups)){
    for(const unit of unidadesOrdenadas(kind,r.data.groups)){
-    rows.push([r.id,r.nombre,r.area,kind,unit.nombre,unit.municipio,unit.area,
+    rows.push([r.id,r.nombre,r.area,kind,unit.nombre,unit.municipio,kind==='Barrios'?unit.comuna:'',unit.area,
       r.area?100*unit.area/r.area:0,unit.nRegistros,unit.estimated?'SÍ':'NO']);written++;
    }
   }
-  if(!written)rows.push([r.id,r.nombre,r.area,'','','',null,null,0,'']);
+  if(!written)rows.push([r.id,r.nombre,r.area,'','','','',null,null,0,'']);
  }
  return rows;
 }
 const DETAIL_HEADERS=['FID_R','Cuenca','Área total cuenca (m²)','Categoría','Unidad territorial',
- 'Municipio','Área dentro de la cuenca (m²)','Participación en cuenca (%)','Registros base','Área provisional'];
+ 'Municipio','Comuna','Área dentro de la cuenca (m²)','Participación en cuenca (%)','Registros base','Área provisional'];
 function csvNumber(value){
  if(typeof value!=='number'||!Number.isFinite(value))return '';
  // Sin separador de miles. El formato 11116612,35 sí lo reconoce Excel en español.
@@ -363,7 +369,7 @@ function csvNumber(value){
 function csvValue(value,index){
  if(value===null||value===undefined)return '';
  if(typeof value==='number'&&Number.isFinite(value)){
-  return [2,6,7].includes(index)?csvNumber(value):String(value);
+  return [2,7,8].includes(index)?csvNumber(value):String(value);
  }
  // Evitar inyección de fórmulas al abrir CSV en Excel.
  let str=String(value);
@@ -481,7 +487,7 @@ function downloadXLSX(){
    {name:'xl/workbook.xml',data:wb},
    {name:'xl/_rels/workbook.xml.rels',data:wbRels},
    {name:'xl/styles.xml',data:styles},
-   {name:'xl/worksheets/sheet1.xml',data:xmlSheet(details,[2,6,7],[8])},
+   {name:'xl/worksheets/sheet1.xml',data:xmlSheet(details,[2,9,10],[11])},
    {name:'xl/worksheets/sheet2.xml',data:xmlSheet(summaries,[2],[3,4,5,6,7])}
   ]);
   saveBlob(new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'consulta_social_cuencas.xlsx');
@@ -651,8 +657,8 @@ function buildExportPages(mapPicture){
   txt('Municipio: '+(nombre||'No identificado')+(continuacion?' (continuación)':''),L+12,y+23,'bold 16px Segoe UI, Arial, sans-serif',color.navy);
   y+=34;
  }
- function tableRow(unit,index){
-  const name=String(unit.nombre??'')+(unit.estimated?' *':'');
+ function tableRow(unit,index,kind){
+  const name=String(unit.nombre??'')+(unit.estimated?' *':'')+(kind==='Barrios'?' | '+(unit.comuna||'Sin comuna'):'');
   const linesA=wrap(name,360),linesB=wrap(unit.municipio??'',250);
   const height=Math.max(40,Math.max(linesA.length,linesB.length)*23+14);
   return {height,draw(){
@@ -698,7 +704,7 @@ function buildExportPages(mapPicture){
    for(let i=0;i<units.length;i++){
     const unit=units[i];
     const nuevoMunicipio=kind!=='Municipios'&&normalize(unit.municipio)!==normalize(ultimoMunicipio);
-    let row=tableRow(unit,i);
+    let row=tableRow(unit,i,kind);
     const required=row.height+(nuevoMunicipio?34:0);
     if(y+required>END){
      newPage();label(r.nombre+'  ·  FID_R '+r.id);label(kind+' (continuación)');tableHeading();
@@ -756,6 +762,7 @@ $('conectar').addEventListener('click',connect);$('consultar').addEventListener(
 $('exportar').addEventListener('click',downloadCSV);$('exportarXLSX').addEventListener('click',downloadXLSX);$('filtrarCuencas').addEventListener('input',e=>displayOptions(e.target.value));
 $('toggleCapas').addEventListener('click',togglePanel);$('capasTodas').addEventListener('click',()=>updateLayersVisible(true));$('capasNinguna').addEventListener('click',()=>updateLayersVisible(false));
 $('minAreaHa').addEventListener('change',()=>{if(reportes.length)renderReports();else $('filtroInfo').textContent='Filtro vigente: '+textoFiltro()+'. Se aplicará al consultar cada cuenca, después de agrupar los polígonos.';status('Filtro territorial actualizado: '+textoFiltro()+'. El PDF, PNG, CSV y Excel utilizarán este mismo criterio.');});
+$('webmapId').value=(new URLSearchParams(location.search).get('webmap')||MAP_ID);
 $('basemap').addEventListener('change',e=>{if(!webmap)return;try{webmap.basemap=e.target.value==='original'?originalBasemap:e.target.value;status('Mapa base actualizado: '+e.target.options[e.target.selectedIndex].textContent+'.');}catch(err){console.error(err);status('No se pudo cambiar el mapa base: '+err.message,true);}});
 connect();
 });
