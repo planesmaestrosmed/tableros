@@ -6,6 +6,38 @@
 <meta name="description" content="Centro de ayuda metodológica de los parámetros calculados en ArcPy para las cuencas hidrográficas de Medellín.">
 <title>Ayuda metodológica | Planes Maestros del Sistema Hídrico de Medellín</title>
 <style>
+/* Documentación visual y trazabilidad de las herramientas ArcGIS Pro. */
+.visual-intro{font-size:12px;color:#536d7a;margin:0 0 13px;line-height:1.65}
+.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0 15px}
+.visual-card{margin:0;border:1px solid #d8e4e9;border-radius:9px;background:#fff;overflow:hidden;min-width:0}
+.visual-card figcaption{padding:10px 13px 8px;font-size:12px;font-weight:650;color:#31546a;background:#f8fbfc;border-bottom:1px solid #e1e9ee}
+.visual-card svg{display:block;width:100%;height:auto;aspect-ratio:440/266;background:#fff}
+.visual-note{font-size:11px;line-height:1.62;color:#526b77;margin:8px 0 0}
+.flow-heading{font-size:13px;color:#254c61;font-weight:650;margin:19px 0 11px}
+.flow-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;counter-reset:step}
+.flow-item{position:relative;counter-increment:step;border:1px solid #d9e5eb;border-radius:9px;padding:12px 12px 12px 45px;background:#f8fafb;min-height:106px}
+.flow-item:before{content:counter(step);position:absolute;left:12px;top:12px;background:#285e77;color:white;border-radius:50%;width:23px;height:23px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.flow-item strong{display:block;font-size:12px;color:#254c60;margin-bottom:5px}
+.flow-item p{font-size:11px;line-height:1.5;color:#5c727e;margin:0}
+.flow-item .flow-tool{display:inline-block;margin-top:7px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-size:11px;font-weight:600}
+.flow-item .flow-tool:after,.tool-link:after{content:' ↗';font-size:.92em}
+.tools-box{background:#f2f7f9;border-radius:8px;border:1px solid #dce9ef;margin-top:16px;padding:13px 14px}
+.tools-box h4{margin:0 0 8px;color:#2c5469;font-size:12px}
+.tools-box p{margin:0 0 9px;font-size:11px;color:#5d7380}
+.tools-list{display:flex;gap:6px;flex-wrap:wrap}
+.tools-list a{display:inline-flex;gap:5px;align-items:center;text-decoration:none;background:white;border:1px solid #c8dbe4;padding:7px 9px;border-radius:6px;color:#255d78;font-size:11px;font-weight:600}
+.tools-list a:hover{background:#e5f2f8;border-color:#93b9c9}
+.doc-method a{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.diagram-formula{background:#f7fafb;border:1px solid #e0eaf0;border-radius:8px;padding:13px 14px;margin-top:14px;display:grid;gap:6px}
+.diagram-formula strong{font-size:12px;color:#325668}.diagram-formula code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#17475e}
+.diagram-formula small{font-size:11px;color:#5c7682;line-height:1.55}
+.example-mini{background:#fff;border:1px solid #dfeaf0;padding:12px 14px;border-radius:8px;margin-top:10px}
+.example-mini strong{font-size:12px;display:block;color:#2b5266;margin-bottom:5px}.example-mini p{font-size:12px;color:#3d5c69;line-height:1.65;margin:0}.example-mini small{display:block;font-size:10px;color:#6a7d87;margin-top:5px}
+.tool-method-note{font-size:11px;color:#506a78;border-left:3px solid #89adbe;padding:8px 12px;background:#f8fbfd;border-radius:0 6px 6px 0;margin:10px 0}
+@media(max-width:950px){.visual-grid{grid-template-columns:1fr}.flow-list{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.flow-list{grid-template-columns:1fr}.visual-grid{gap:10px}.tools-box{padding:10px}}
+@media print{.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-card{break-inside:avoid}.flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-item{break-inside:avoid}.tools-list a:after{content:' — ' attr(href);display:block;overflow-wrap:anywhere;font-size:8px}}
+
 :root{color-scheme:light;--azul:#193c50;--azul2:#255b75;--azul3:#2a6a83;--fondo:#f3f6f8;--panel:#fff;--borde:#dbe5eb;--texto:#283b45;--sec:#5f7380;--claro:#eaf1f5;--verde:#2c785f;--focus:#408db3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--texto);font:14px/1.55 'Segoe UI',Tahoma,Arial,sans-serif;background:var(--fondo)}button,select,input{font:inherit}button{cursor:pointer}a{color:var(--azul2)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -34,7 +66,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
  <div class="brand"><small>Planes Maestros del Sistema Hídrico · Distrito de Medellín</small><h1>Centro de ayuda metodológica</h1><p>Diccionario de indicadores calculados en ArcPy · versión de referencia 11/12/2026</p></div>
  <nav class="top-links" aria-label="Navegación entre tableros"><a href="cuencas.html" title="Ir al dashboard de cuencas">← Dashboard de cuencas</a><a href="social.html" title="Ir al dashboard social">Dashboard social ↗</a></nav>
 </header>
-<div class="intro"><p>Consulta cómo se obtuvo cada indicador: definición, insumos, procedimiento ArcPy, regla de validación y ejemplo con los datos incluidos en el dashboard. Esta ayuda documenta la metodología del script; no ejecuta análisis geográficos.</p><div class="counts"><span class="chip" id="chipVariables">130 parámetros</span><span class="chip" id="chipCuencas">62 cuencas de ejemplo</span><span class="chip">Consulta sin conexión</span></div></div>
+<div class="intro"><p>Consulta cómo se obtuvo cada indicador mediante diagramas del procedimiento, secuencias de geoprocesamiento, fórmulas, hipervínculos oficiales de Esri y ejemplos con las cuencas del dashboard. Esta ayuda documenta la metodología del script; no ejecuta análisis geográficos.</p><div class="counts"><span class="chip" id="chipVariables">130 parámetros</span><span class="chip" id="chipCuencas">62 cuencas de ejemplo</span><span class="chip">Consulta sin conexión</span></div></div>
 <div class="workspace">
  <aside class="sidebar" aria-label="Catálogo de indicadores">
   <div class="sidebar-head"><h2>Catálogo de variables</h2>
@@ -50,8 +82,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
   <div class="cards" id="resumenParametro"></div>
   <section class="section"><h3>1. ¿Qué representa este indicador?</h3><div class="section-body" id="descripcionParametro"></div></section>
   <section class="section"><h3>2. Fuentes y procedimiento de cálculo</h3><div class="section-body" id="metodoParametro"></div></section>
-  <section class="section"><h3>3. Ejemplo aplicado a una cuenca</h3><div class="section-body"><div class="example-controls"><div><label for="selectorCuenca">Cuenca hidrográfica</label><select id="selectorCuenca" aria-label="Seleccionar cuenca para el ejemplo"></select></div></div><div id="ejemploParametro"></div></div></section>
-  <section class="section"><h3>4. Validación y consideraciones técnicas</h3><div class="section-body" id="validacionParametro"></div></section>
+  <section class="section"><h3>3. Representación gráfica, fórmulas y herramientas utilizadas</h3><div class="section-body" id="visualParametro"></div></section>
+  <section class="section"><h3>4. Ejemplo aplicado a una cuenca</h3><div class="section-body"><div class="example-controls"><div><label for="selectorCuenca">Cuenca hidrográfica</label><select id="selectorCuenca" aria-label="Seleccionar cuenca para el ejemplo"></select></div></div><div id="ejemploParametro"></div></div></section>
+  <section class="section"><h3>5. Validación y consideraciones técnicas</h3><div class="section-body" id="validacionParametro"></div></section>
   <footer class="foot">Fuente metodológica: <code>Codigo_Cuenca_20261211_1848(2).py</code> (catálogo PARAMETROS y reglas de validación). Ejemplos: registros incluidos en el dashboard de cuencas aportado para esta versión. No representan consultas en tiempo real a la geodatabase o a los servicios ArcGIS. Para abrir una ficha desde el dashboard se puede utilizar el formato <code>ayuda.html?campo=DENS_DREN&amp;fid=35</code>.</footer>
  </main>
 </div>
@@ -106,6 +139,249 @@ for(const [campo,[num,den]] of Object.entries(porcentajes)){
  F[campo]={f:campo+' = '+num+' / '+den+' × 100',v:[num,den],calc:r=>100*r[num]/r[den]};
 }
 
+/* Vista didáctica individual de todos los parámetros documentados por ArcPy.
+ * Los dibujos y las operaciones de muestra son esquemáticos: NO se han
+ * inferido celdas ni geometrías reales a partir de los resultados agregados.
+ */
+const DOC_ESRI='https://doc.esri.com/es/arcgis-pro/latest/';
+const HERRAMIENTAS={
+  inter:{nombre:'Intersecar (Intersect)',ruta:'tool-reference/analysis/intersect.html'},
+  tabinter:{nombre:'Tabular intersección (Tabulate Intersection)',ruta:'tool-reference/analysis/tabulate-intersection.html'},
+  tabarea:{nombre:'Área tabulada (Tabulate Area)',ruta:'tool-reference/spatial-analyst/tabulate-area.html'},
+  zonal:{nombre:'Estadísticas zonales como tabla',ruta:'tool-reference/spatial-analyst/zonal-statistics-as-table.html'},
+  dis:{nombre:'Disolver (Dissolve)',ruta:'tool-reference/data-management/dissolve.html'},
+  multi:{nombre:'De multiparte a parte simple',ruta:'tool-reference/data-management/multipart-to-singlepart.html'},
+  featureline:{nombre:'De entidad a línea (Feature To Line)',ruta:'tool-reference/data-management/feature-to-line.html'},
+  line_raster:{nombre:'De polilínea a ráster',ruta:'tool-reference/conversion/polyline-to-raster.html'},
+  cell:{nombre:'Obtener valor de celda',ruta:'tool-reference/data-management/get-cell-value.html'},
+  select:{nombre:'Seleccionar capa por atributo',ruta:'tool-reference/data-management/select-layer-by-attribute.html'},
+  copy:{nombre:'Copiar entidades',ruta:'tool-reference/data-management/copy-features.html'},
+  cursor:{nombre:'Cursor de búsqueda (arcpy.da.SearchCursor)',ruta:'arcpy/data-access/searchcursor-class.html'},
+  update:{nombre:'Cursor de actualización (arcpy.da.UpdateCursor)',ruta:'arcpy/data-access/updatecursor-class.html'},
+  env:{nombre:'Entornos de análisis ráster',ruta:'tool-reference/spatial-analyst/analysis-environments-and-spatial-analyst.html'}
+};
+function enlaceHerramienta(clave){const h=HERRAMIENTAS[clave];return h?'<a class="flow-tool" target="_blank" rel="noopener noreferrer" href="'+DOC_ESRI+h.ruta+'" title="Documentación oficial de ArcGIS Pro">'+esc(h.nombre)+'</a>':'';}
+function enlaceMetodo(texto){
+  const patrones=[
+   ['Tabulate Intersection','tabinter'],['Tabulate Area','tabarea'],['ZonalStatisticsAsTable','zonal'],['Zonal Statistics','zonal'],
+   ['MultipartToSinglepart','multi'],['FeatureToLine','featureline'],['PolylineToRaster','line_raster'],
+   ['GetCellValue','cell'],['SelectLayerByAttribute','select'],['Dissolve','dis'],['Intersect','inter'],['SearchCursor','cursor']
+  ];
+  const re=new RegExp('('+patrones.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  return esc(texto).replace(re,fragmento=>{
+    const item=patrones.find(x=>x[0].toLowerCase()===fragmento.toLowerCase());
+    const h=HERRAMIENTAS[item[1]];
+    return '<a href="'+DOC_ESRI+h.ruta+'" target="_blank" rel="noopener noreferrer" title="Ayuda ArcGIS Pro: '+esc(h.nombre)+'">'+fragmento+'</a>';
+  });
+}
+const S=(titulo,detalle,tool)=>({titulo,detalle,tool});
+function clasificacion(p){
+ const id=p.id;
+ if(p.grupo==='HAND')return {valor:id-759,etiqueta:['','> 1 m','(0,5–1] m','(0,2–0,5] m','(0,1–0,2] m','[0–0,1] m'][id-759]};
+ if(p.grupo==='TWI')return {valor:id===770?'0 + 1':id-769,etiqueta:['[-7,7–8,3]','(8,3–10,4]','(10,4–12,8]','(12,8–16,7]','> 16,7'][id-770]};
+ if(p.grupo==='N1'||p.grupo==='N1_URBANO'){
+  const valor=p.campo.includes('BOS')?3:p.campo.includes('AGR')?2:1;
+  return {valor,etiqueta:valor===1?'Artificializados':valor===2?'Agrícolas':'Bosques y seminaturales'};
+ }
+ if(p.grupo==='N2_RURAL'){
+  const a={N2_CTRANS:21,N2_CPERM:22,N2_PAST:23,N2_AGRHET:24,N2_BOS:31,N2_HERBAR:32,N2_ABI:33,N2_MIN:13,N2_ZVERDE:14};
+  return {valor:a[p.campo],etiqueta:p.alias.split(' - ')[0]};
+ }
+ if(p.grupo==='TIPO_TRAMO')return {valor:p.campo.includes('COB')?'Cobertura + cruce vial':p.campo.includes('CAN')?'Canal':'Natural',etiqueta:p.alias};
+ if(p.grupo==='POT'||p.grupo==='PEND_SUELO'||p.grupo==='RED_SUELO')return {valor:p.campo.includes('SUB')?'SUBURBANO':p.campo.includes('RUR')?'RURAL':'URBANO',etiqueta:p.alias};
+ if(p.grupo==='TEXTURAS')return {valor:p.campo.includes('FIN')?'Fina':p.campo.includes('GRU')?'Gruesa':'Media',etiqueta:p.alias};
+ if(p.grupo==='VIAS')return {valor:p.campo.startsWith('V_AP_')?'Arteria principal':p.campo.startsWith('V_AM_')?'Arteria menor':p.campo.startsWith('V_COL_')?'Colectora':p.campo.startsWith('V_RUR_')?'Rural interveredal':p.campo.startsWith('V_LOC_')?'Urbana local':'Todas las categorías',etiqueta:p.alias};
+ if(p.grupo==='RED_DRENAJE_URB')return {valor:p.id===87?'LLUVIAS':p.id===88?'RESIDUALES':p.id===89?'COMBINADAS':'Redes definidas',etiqueta:p.alias};
+ if(p.grupo==='SERVICIOS_PUBLICOS')return {valor:p.id>=101?'MEJORAMIENTO INTEGRAL':p.id>=98?'RURAL':p.id>=95?'URBANO':'Toda la cuenca',etiqueta:p.alias};
+ return {valor:'Según campo',etiqueta:p.alias};
+}
+function tipoDiagrama(p){
+ const g=p.grupo;
+ if(g==='HAND'||g==='TWI')return 'raster-clase';
+ if(g==='PENDIENTE'||g==='PEND_SUELO'||p.id===11||p.id===66)return 'raster-media';
+ if(g==='STRAHLER')return 'arbol';
+ if(g==='PRINCIPAL'&&(p.id===12||p.id===13))return 'perfil';
+ if(g==='PRINCIPAL'||g==='RED_TOTAL'||g==='RED_SUELO'||g==='TIPO_TRAMO'||g==='RED_DRENAJE_URB'||g==='VIAS')return 'lineas';
+ if(g==='PUNTOS_DRENAJE'||g==='SERVICIOS_PUBLICOS')return 'puntos';
+ if(g==='ESTRUCTURAS'||g==='DEP_VIALES')return 'segmentos';
+ if(g==='GENERAL')return 'tabla';
+ if(g==='ANTROPICA')return 'superposicion';
+ if(g==='POMCA_INDICES')return 'dominante';
+ if(g==='N1'||g==='N2_RURAL'||g==='N1_URBANO'||g==='POT'||g==='TEXTURAS'||g==='SOCIAL_ADMIN')return 'poligonos';
+ return 'poligonos';
+}
+function etapas(p){
+ const id=p.id,g=p.grupo,c=clasificacion(p),cl=String(c.valor);
+ switch(g){
+  case 'GENERAL':
+   if(id<=2)return [S('Leer la fuente','Consultar el atributo '+p.campo+' de Cuenca_N, sin generar una estimación nueva.','cursor'),S('Conservar identificador','Preservar la correspondencia de la entidad de origen; FID_R no relaciona capas diferentes.'),S('Escribir el campo','Registrar el valor en Cuenca_NC.', 'update')];
+   return [S('Geometría original','Utilizar la geometría de Cuenca_N en unidades proyectadas (metros).','cursor'),S('Medición geométrica',id===4?'Leer SHAPE@AREA (m²).':'Leer SHAPE@LENGTH (m).','cursor'),S('Conversión y salida',id===4?'Dividir entre 1.000.000 para obtener km².':'Dividir entre 1.000 para obtener km.','update')];
+  case 'STRAHLER': return [S('Recortar la red','Intersectar Drenaje_N con Cuenca_N para cada FID_R.','inter'),S('Preparar confluencias','Planarizar líneas temporalmente para formar nodos en intersecciones.','featureline'),S('Identificar salida','Buscar terminales en el límite; desempatar por la menor cota de FillMDT.','cell'),S('Calcular orden','Grafo no dirigido y regla Horton–Strahler en Python; la digitalización original no determina el flujo.'),S('Validar','Reportar ciclos, desconexiones y varios candidatos a salida.')];
+  case 'PENDIENTE':return [S('Definir zonas','Usar los polígonos de Cuenca_N identificados por FID_R.'),S('Leer Slop','Analizar las celdas válidas del ráster de pendiente en porcentaje.'),S('Media zonal','Aplicar el estadístico MEAN y registrar PEND_CU_PCT.','zonal')];
+  case 'ANTROPICA':
+   if(id===7)return [S('Leer Cuenca_A','Buscar la cuenca antrópica en su propia capa.','cursor'),S('Medir','Calcular SHAPE@AREA en m².','cursor'),S('Convertir','Dividir entre 1.000.000 y asignar AREA_A_KM2.')];
+   return [S('Identificar equivalencia','Buscar por nombre de cuenca y área de superposición; no equiparar FID_R de capas distintas.','inter'),S('Elegir Cuenca_UN','Seleccionar el polígono coincidente con mayor superposición.'),S('Medir/Comparar',id===130?'Tomar el área geométrica TOTAL de Cuenca_UN y convertir a km².':'Comparar área Cuenca_UN con área natural: (UN − N)/N × 100.','cursor')];
+  case 'ESTRUCTURAS':return [S('Normalizar fuentes','Usar Drenaje_Sencillo, Drenaje_Doble y TQuebrada. Excluir el río Medellín en Drenaje_Doble.','select'),S('Individualizar componentes','Disolver por tipo y separar multiparte para generar identificadores únicos.','dis'),S('Intersecar','Contar componentes únicos por cuenca sin duplicar fragmentos.','multi'),S('Consolidar','Sumar sencillos + dobles y comparar con TQuebrada; conservar el valor máximo.','inter')];
+  case 'PRINCIPAL':
+   if(id===10)return [S('Recortar red','Intersectar Drenaje_N con Cuenca_N.','inter'),S('Elegir cauce principal','Filtrar ID_DRENAJE = Principal y consolidar por FID_R.','dis'),S('Medir','Sumar longitud geométrica contenida y dividir entre 1.000.')];
+   if(id===11)return [S('Consolidar cauce','Recorte, filtro Principal y disolución de segmentos.','inter'),S('Rasterizar líneas','Crear zonas por FID_R alineadas con Slop.','line_raster'),S('Calcular media','Zonal Statistics MEAN del ráster de pendiente.','zonal'),S('Validar','Advertir sobre cauces desconectados o sin celdas válidas.')];
+   return [S('Identificar cauce','Recortar el cauce principal de Drenaje_N por cuenca.','inter'),S('Consolidar','Disolver los segmentos del cauce principal.','dis'),S('Consultar altitudes',id===12?'Extraer MAX de FillMDT a lo largo del cauce.':'Extraer MIN de FillMDT a lo largo del cauce.','zonal')];
+  case 'RED_TOTAL':return id===14?
+    [S('Recortar líneas','Intersectar Drenaje_N con Cuenca_N.','inter'),S('Medir tramos','Usar SHAPE@LENGTH de cada segmento recortado.','cursor'),S('Agregar','Sumar longitudes por FID_R y convertir a kilómetros.')]:
+    [S('Obtener la red','Usar L_RED_KM calculada en el recorte físico.','inter'),S('Obtener el área','Usar AREA_N_KM2 de Cuenca_N.','cursor'),S('Dividir','DENS_DREN = L_RED_KM / AREA_N_KM2.')];
+  case 'RED_SUELO':return [S('Recortar la red','Intersectar Drenaje_N con Cuenca_N.','inter'),S('Clasificar suelo','Cruzar con ClasificaciondelSuelo048 según SIMBOLOGIA.','inter'),S('Medir clase '+cl,'Sumar las longitudes de la clase seleccionada o relacionarlas con área/longitud total.','cursor'),S('Guardar',p.campo.startsWith('P_')?'Expresar el porcentaje respecto a la red total.':p.campo==='DENS_URB'?'Dividir longitud urbana entre área urbana.':'Expresar la longitud en kilómetros.')];
+  case 'TIPO_TRAMO':return [S('Preparar intervenciones','Usar Drenaje_Doble (sin río Medellín), Drenaje_Sencillo y apoyo TQuebrada; leer TIPO_TRAMO.','select'),S('Homologar tipos','Agrupar Cobertura + Cruce vial como cobertura; Canal y Natural por separado.','dis'),S('Superponer y medir','Disolver polígonos por categoría y cruzar con la red por cuenca.','inter'),S('Consolidar '+cl,'Medir la longitud correspondiente; incorporar intervenciones TQuebrada cuando aplique.'),S('Calcular salida',p.campo.startsWith('P_')?'Dividir por suma cobertura + canal + natural y multiplicar por 100.':'Convertir longitud a kilómetros.')];
+  case 'N1':return [S('Definir zona','Cuenca_N por FID_R.'),S('Tabular polígonos N1','Área por gridcode mediante Tabulate Intersection.','tabinter'),S('Seleccionar clase '+cl,'Homologar gridcode '+cl+' y acumular su área por cuenca.'),S('Registrar',p.campo.endsWith('_P')?'Dividir entre el área natural y multiplicar por 100.':'Reportar el área en km².')];
+  case 'POT':return [S('Superponer','Intersectar Cuenca_N y ClasificaciondelSuelo048.','inter'),S('Interpretar SIMBOLOGIA','Clasificar los fragmentos de suelo URBANO, SUBURBANO o RURAL.'),S('Resumir '+cl,'Sumar el área resultante por FID_R y clase.','cursor'),S('Registrar',p.campo.endsWith('_P')?'Dividir entre AREA_N_KM2 y multiplicar por 100.':'Expresar el área en km².')];
+  case 'N2_RURAL':return [S('Delimitar suelo rural','Intersectar Cuenca_N y ClasificaciondelSuelo048, filtrar RURAL.','inter'),S('Tabular N2','Área por gridcode mediante Tabulate Intersection.','tabinter'),S('Extraer código '+cl,'Sumar el área de la categoría N2 correspondiente al campo '+p.campo+'.'),S('Guardar área','Expresar el resultado en km² sin extenderlo a la totalidad de la cuenca.')];
+  case 'N1_URBANO':return [S('Delimitar suelo urbano','Recortar la porción urbana de la cuenca según POT.','inter'),S('Cruzar N1','Tabulate Intersection sobre CoberturasterrestresN1.','tabinter'),S('Seleccionar '+cl,'Tomar gridcode '+cl+' dentro del suelo urbano.'),S('Guardar',p.campo.endsWith('_P')?'Dividir por el área urbana (no por toda la cuenca).':'Expresar en km².')];
+  case 'VIAS':
+   if(id===66)return [S('Recortar vías','Intersectar Red_vial con Cuenca_N.','inter'),S('Convertir a ráster','Rasterizar por FID_R con alineación al ráster Slop.','line_raster'),S('Pendiente promedio','Zonal Statistics MEAN en celdas con presencia de vías.','zonal')];
+   return [S('Recortar trazados','Intersectar Red_vial con Cuenca_N para obtener longitudes físicas.','inter'),S('Filtrar tipo','Utilizar TIPO_VIA: '+cl+'.'),S('Calcular',p.campo.endsWith('_L_KM')||id===68?'Sumar SHAPE@LENGTH y convertir de m a km.':id===69?'Dividir la longitud vial total entre AREA_N_KM2.':'Sumar SHAPE@LENGTH × ancho_calz y convertir a la unidad indicada.','cursor'),S('Registrar '+p.campo,'Mantener la unidad del campo: km, m², km² o km/km² según corresponda.')];
+  case 'TEXTURAS':return [S('Superponer áreas','Intersectar Cuenca_N y UnidadGeologicaSuperfi.','inter'),S('Clasificar textura','Utilizar el campo TEXTURA_HOM: '+cl+'.'),S('Sumar por cuenca','Acumular SHAPE@AREA de los polígonos de la clase.','cursor'),S('Registrar',p.campo.endsWith('_P')?'Dividir por toda AREA_N_KM2, conservando Sin información fuera del numerador.':'Convertir la superficie a km².')];
+  case 'HAND':case 'TWI':return [S('Definir zonas','Usar Cuenca_N y su FID_R como zona de análisis.'),S('Establecer clase ráster','Ráster '+g+', categoría '+cl+' ('+c.etiqueta+'). Alinear tamaño de celda, extensión y Snap Raster al ráster fuente.'),S('Área tabulada','Ejecutar Tabulate Area: clase de zona, VALUE y AREA por FID_R.','tabarea'),S('Transformar salida',g==='TWI'&&id===770?'Sumar áreas de clases ráster 0 y 1 y dividir entre 1.000.000.':'Tomar el área de la clase ráster '+cl+' y dividir entre 1.000.000.')];
+  case 'PEND_SUELO':return [S('Delimitar suelo','Intersectar Cuenca_N y ClasificaciondelSuelo048.','inter'),S('Crear zonas de '+cl,'Identificar el fragmento '+cl+' por cuenca y rasterizar zonas temporalmente.'),S('Media de Slop','ZonalStatisticsAsTable, estadístico MEAN.','zonal'),S('Validar','Si la zona no existe o no tiene celdas válidas, registrar NULL, no cero.')];
+  case 'POMCA_INDICES':return [S('Cruzar cartografía POMCA','Tabulate Intersection de Cuenca_N con Indicadores_Hidrologicos.','tabinter'),S('Elegir mayor superficie','Sumar el área superpuesta por polígono fuente y seleccionar el máximo.'),S('Copiar atributo '+p.campo,'IUA, IRH e IVH se asignan del mismo polígono POMCA: no se recalculan estos índices.','cursor')];
+  case 'DEP_VIALES':return [S('Identificar entidades','Copiar temporalmente Deprimidos y asignar ID único.','copy'),S('Intersectar','Recortar Deprimidos con Cuenca_N.','inter'),S('Contar únicos','Contabilizar cada entidad original una sola vez por FID_R.')];
+  case 'PUNTOS_DRENAJE':return [S('Preparar puntos','Usar la capa '+(id===85?'Descarga.':'Aliviaderos.')),S('Intersectar cuencas','Relacionar puntos con Cuenca_N.','inter'),S('Contar puntos únicos','Asignar puntos de frontera a una sola cuenca, evitar conteo doble.')];
+  case 'RED_DRENAJE_URB':return [S('Recortar redes','Intersectar Redes_epm con Cuenca_N.','inter'),S('Clasificar TIPO_AGUA','Separar LLUVIAS, RESIDUALES y COMBINADAS.'),S('Agregar '+cl,'Sumar longitudes de la clase y convertir a kilómetros.','cursor'),S('Calcular resultado',id===90?'Sumar las tres redes, excluyendo descargas.':id===91?'Dividir (LLUVIAS+COMBINADAS) / AREA_N_KM2; excluir sanitarias.':'Registrar la longitud de '+cl+'.')];
+  case 'SERVICIOS_PUBLICOS':return [S('Preparar instalaciones','Usar puntos EPM del servicio y un identificador único NroInstalacion.','copy'),S('Asignar por cuenca','Intersectar puntos con Cuenca_N; resolver coincidencias en fronteras.','inter'),S('Aplicar filtro '+cl,id>=101?'Cruzar con máscara de CAT_UNIF=MEJORAMIENTO INTEGRAL (aproximación, no inventario de informalidad).':id>=95?'Relacionar con la clase de suelo del POT.':'Conservar todas las instalaciones asignadas.'),S('Contar únicos','Contar NroInstalacion sin duplicados por FID_R.')];
+  case 'SOCIAL_ADMIN':
+   if(id<=105)return [S('Cruzar unidades','Intersectar Cuenca_N con Comuna_Social.','inter'),S('Filtrar por área','Exigir al menos 10.000 m² acumulados por unidad.'),S('Contar',id===104?'Contar comunas, excluyendo los corregimientos.':'Contar corregimientos identificados por su prefijo.')];
+   if(p.campo.startsWith('BARRIOS'))return [S('Cruzar barrios','Intersectar Cuenca_N, Barrios_Social y Comuna_Social.','inter'),S('Filtrar','Incluir barrios con ≥ 10.000 m² en la cuenca.'),S('Agrupar','Asociar a la comuna por intersección espacial, no por ID común.')];
+   if(p.campo.startsWith('VEREDAS'))return [S('Cruzar veredas','Intersectar Cuenca_N, Vereda_Social y Comuna_Social.','inter'),S('Filtrar','Incluir veredas con ≥ 10.000 m² dentro de la cuenca.'),S('Agrupar','Asociar al corregimiento espacial correspondiente.')];
+   return [S('Cruzar comunas','Intersectar Cuenca_N con Comuna_Social.','inter'),S('Aplicar umbral','Incluir unidades con ≥ 10.000 m² de superposición.'),S('Ordenar','Clasificar por área descendente y ubicar '+p.campo+' según el orden.')];
+  default:return [S('Revisar insumos',p.insumos),S('Aplicar método ArcPy',p.metodo),S('Registrar resultado',p.campo)];
+ }
+}
+/* Representación plana no cartográfica: la geometría es solo didáctica. */
+const POL=[[84,66],[229,37],[331,82],[376,148],[320,221],[199,231],[99,198],[66,132]];
+const PSTR=POL.map(x=>x.join(',')).join(' ');
+function enPoligono(x,y){let inside=false;for(let i=0,j=POL.length-1;i<POL.length;j=i++){
+ const [xi,yi]=POL[i],[xj,yj]=POL[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;
+}return inside;}
+const TXT=(x,y,str,tam=11,color='#32566c',peso=400,anchor='start')=>'<text x="'+x+'" y="'+y+'" font-family="Segoe UI,Arial,sans-serif" font-size="'+tam+'" font-weight="'+peso+'" fill="'+color+'" text-anchor="'+anchor+'">'+esc(str)+'</text>';
+function dibujoSVG(p,etapa){
+ const t=tipoDiagrama(p),c=clasificacion(p);const id='c'+p.id+'_'+etapa;
+ let a='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 266" role="img" aria-label="'+esc(etapa?'Esquema del resultado del análisis':'Esquema de fuentes de entrada')+' para '+esc(p.alias)+'"><title>'+esc(p.alias)+' — '+(etapa?'selección':'entrada')+'</title>';
+ a+='<rect x="0" y="0" width="440" height="266" fill="#ffffff"/>';
+ const clip='<defs><clipPath id="'+id+'"><polygon points="'+PSTR+'"/></clipPath></defs>';
+ a+=clip;
+ const border=()=>'<polygon points="'+PSTR+'" fill="none" stroke="#c73535" stroke-width="3.5" stroke-linejoin="round"/>';
+ const fondo=()=>'<polygon points="'+PSTR+'" fill="#eef3f4"/>';
+ const cols=['#e4e1c9','#c7d7ad','#7fbba8','#5498be','#466caa'];
+ if(t==='raster-clase'||t==='raster-media'){
+  const rx=50,ry=22,w=28,h=28;let rect='';let count=0;
+  const target=p.grupo==='TWI'?p.id===770?1:p.id-769:p.grupo==='HAND'?p.id-759:3;
+  for(let r=0;r<8;r++)for(let col=0;col<12;col++){
+   const val=1+((r*3+col*5+Math.floor((r*col)/4)+r*r)%5);
+   const x=rx+col*w,y=ry+r*h,inside=enPoligono(x+w/2,y+h/2);
+   const selected=t==='raster-clase'?(p.grupo==='TWI'&&p.id===770?val===1||val===2:val===target):inside&&(r+col)%4!==0;
+   if(etapa){const fill=inside&&selected?(t==='raster-clase'?'#a6cf92':'#5896b2'):'#f3f5f5';rect+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="#d5dede" stroke-width="1"/>';
+    if(inside&&selected){count++;if(t==='raster-media')rect+=TXT(x+14,y+18,String(5+((r*11+col*7)%46)),9,'#1a526c',650,'middle');}
+   }else rect+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+cols[val-1]+'" stroke="white" stroke-width="1"/>';
+  }
+  a+=rect+border();
+  a+=TXT(66,257,etapa?(t==='raster-clase'?'Celdas clasificadas · selección esquemática':'Celdas válidas para MEAN'):'Ráster de entrada · celdas y límite de cuenca',11,'#50717d');
+ } else if(t==='poligonos'||t==='dominante'||t==='superposicion'){
+  a+=fondo();let shapes='<rect x="45" y="35" width="140" height="210" fill="#e5d6a8"/><polygon points="110,23 250,10 232,142 136,161" fill="#82b9a2"/><polygon points="232,12 412,51 407,206 255,224 225,134" fill="#679eba"/><polygon points="47,182 201,129 330,244 88,246" fill="#bfc7ab"/><polygon points="180,179 294,137 390,225 253,248" fill="#a6c0cc"/>';
+  if(etapa)shapes='<rect x="45" y="35" width="400" height="245" fill="#f2f4f5"/><polygon points="110,23 250,10 232,142 136,161" fill="#87b9a1"/><polygon points="47,182 201,129 330,244 88,246" fill="#d6e7cb"/>';
+  if(etapa&&t==='dominante')shapes='<rect x="40" y="25" width="400" height="245" fill="#e9ebed"/><polygon points="60,20 270,22 294,230 64,242" fill="#8dbdb2"/><polygon points="225,38 425,43 405,234 284,234" fill="#dfd2b2"/>';
+  if(t==='superposicion'&&etapa)shapes='<rect x="38" y="10" width="400" height="250" fill="#e5edf1"/><polygon points="109,52 269,18 391,78 356,238 158,230 89,170" fill="#a9c6d9"/><polygon points="140,40 315,33 367,132 290,225 137,203" fill="#8bbaaa" opacity=".72"/>';
+  a+='<g clip-path="url(#'+id+')">'+shapes+'</g>'+border();
+  if(t==='superposicion')a+=TXT(58,257,etapa?'Asociación por nombre y máxima superposición':'Dos delimitaciones de cuenca',11,'#50717d');
+  else a+=TXT(58,257,etapa?(t==='dominante'?'Mayor área de solape · campo POMCA':'Fragmentos de la clase seleccionada'):'Polígonos temáticos y límite de cuenca',11,'#50717d');
+ } else if(t==='tabla'){
+  a+='<rect x="45" y="25" width="343" height="205" rx="5" fill="#f9fafb" stroke="#c9d6dd"/>';
+  ['FID_R','NMGCUENCA','SHAPE@AREA','SHAPE@LENGTH'].forEach((v,i)=>{
+   a+='<rect x="46" y="'+(26+i*51)+'" width="342" height="50" fill="'+(etapa&&(p.campo===v||p.campo==='AREA_N_KM2'&&i===2||p.campo==='PERIM_N_KM'&&i===3)?'#b0d8c5':i%2?'#fff':'#eef3f5')+'"/>';
+   a+=TXT(61,57+i*51,v,12,'#315367',600)+TXT(250,57+i*51,i===0?'FID ejemplo':i===1?'Cuenca ejemplo':i===2?'Área (m²)': 'Perímetro (m)',11,'#396176');
+  });
+  a+=TXT(61,258,etapa?'Atributo consultado / unidad convertida':'Cuenca_N · campos de atributos',11,'#54727f');
+ } else if(t==='arbol'){
+   const nodes=[[218,214],[151,162],[296,156],[108,100],[184,100],[259,98],[354,100],[83,51],[129,56],[167,52],[201,54],[241,52],[281,54],[335,50],[375,51]];
+   const edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[4,10],[5,11],[5,12],[6,13],[6,14]];
+   a+=fondo();edges.forEach(([u,v])=>{const A=nodes[u],B=nodes[v];a+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="'+(etapa?'#267d91':'#789eaf')+'" stroke-width="'+(etapa?4:3)+'"/>';if(etapa)a+=TXT((A[0]+B[0])/2+5,(A[1]+B[1])/2, v>=7?'1':v>=3?'2':'3',10,'#20576d',700);});
+   nodes.forEach((n,i)=>a+='<circle cx="'+n[0]+'" cy="'+n[1]+'" r="'+(i===0?6:4)+'" fill="'+(i===0?'#d3483b':'#fff')+'" stroke="#286980" stroke-width="2"/>');a+=border();
+   a+=TXT(58,257,etapa?'Orden por confluencias; salida en rojo':'Grafo: cabeceras, confluencias, salida',11,'#54727f');
+ } else if(t==='perfil'){
+   a+='<path d="M59 220 L78 176 L110 149 L153 118 L175 137 L213 93 L249 109 L282 65 L319 84 L374 49" fill="none" stroke="#84a9b7" stroke-width="5" stroke-linejoin="round"/>';
+   a+='<path d="M64 223 L374 223" stroke="#879daa" stroke-width="2"/>';
+   if(etapa){const x=p.id===12?374:59,y=p.id===12?49:220;a+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="#dc4e47" stroke="white" stroke-width="3"/>';}a+=border()+TXT(60,257,etapa?(p.id===12?'Máximo altitudinal en la trayectoria':'Mínimo altitudinal en la trayectoria'):'Perfil de elevaciones FillMDT',11,'#54727f');
+ } else if(t==='lineas'||t==='segmentos'){
+   a+=fondo();const paths=['M25 76 C115 70 180 140 420 96','M17 133 C91 124 191 211 426 164','M77 23 L150 79 L253 112 L328 223','M90 257 L201 178 L250 95 L342 25','M35 201 L114 141 L241 197 L403 245','M260 10 L300 87 L196 176 L163 242'];
+   const colors=['#407e9d','#8c9c6b','#427c77','#a2a78a','#658eaf','#a0aab7'];
+   a+='<g clip-path="url(#'+id+')">';paths.forEach((d,i)=>{const emph=etapa?(p.grupo==='TIPO_TRAMO'?i%3===((p.id-17)%3):p.grupo==='VIAS'?i%5===((p.id-56)%5):p.grupo==='RED_DRENAJE_URB'?i%3===((p.id-87)%3):i<3):true;
+    a+='<path d="'+d+'" fill="none" stroke="'+(etapa?(emph?'#df5d39':'#cbd7db'):colors[i])+'" stroke-linecap="round" stroke-width="'+(etapa&&emph?6:4)+'"/>';});a+='</g>'+border();
+   a+=TXT(58,257,etapa?'Longitudes recortadas y clasificadas':'Red lineal + geometría de cuenca',11,'#54727f');
+ } else if(t==='puntos'){
+   a+=fondo();const pts=[[92,88],[121,117],[150,145],[206,119],[222,176],[295,162],[324,119],[262,203],[170,217],[343,180],[99,207],[388,96],[54,84]];
+   pts.forEach((pt,i)=>{const inside=enPoligono(...pt);const show=etapa?inside&&i%4!==0:true;a+='<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="'+(etapa&&show?7:5)+'" fill="'+(etapa?(show?'#2d859e':'#dbe0e3'):'#498ba6')+'" stroke="#fff" stroke-width="1.5"/>';});a+=border();
+   a+=TXT(58,257,etapa?'Puntos únicos clasificados por FID_R':'Localización de instalaciones / estructuras',11,'#54727f');
+ }
+ a+='</svg>';return a;
+}
+function tituloDiagrama(p,etapa){
+ const t=tipoDiagrama(p);if(t==='raster-clase')return etapa?'2. Selección de la categoría '+clasificacion(p).valor:'1. Ráster '+p.grupo+' y Cuenca_N';
+ if(t==='raster-media')return etapa?'2. Celdas válidas y estadístico MEAN':'1. Zonas de análisis y ráster Slop';
+ if(t==='arbol')return etapa?'2. Asignación del orden Horton–Strahler':'1. Red vectorial y nodos topológicos';
+ if(t==='puntos')return etapa?'2. Asignación y conteo únicos':'1. Puntos fuente y Cuenca_N';
+ if(t==='lineas'||t==='segmentos')return etapa?'2. Tramos incluidos en el cálculo':'1. Capas lineales y delimitación de cuenca';
+ if(t==='dominante')return etapa?'2. Selección de polígono dominante':'1. Intersección con polígonos POMCA';
+ if(t==='tabla')return etapa?'2. Lectura del campo solicitado':'1. Atributos de Cuenca_N';
+ return etapa?'2. Superposición y superficie seleccionada':'1. Fuente temática y Cuenca_N';
+}
+function formulaDidactica(p){
+ const g=p.grupo, id=p.id,c=clasificacion(p);
+ if(F[p.campo]&&F[p.campo].f)return {f:F[p.campo].f,detalle:'Los operandos pueden consultarse en el ejemplo de la cuenca seleccionada, cuando el registro contiene valores suficientes.'};
+ if(g==='GENERAL'&&id===1||id===2)return {f:'Campo de origen Cuenca_N → '+p.campo,detalle:'Transferencia directa del atributo, sin fórmula numérica.'};
+ if(g==='HAND'||g==='TWI')return {f:'A_clase (km²) = Σ AREA_clase (m²) / 1.000.000',detalle:'El script utiliza el campo AREA de Tabulate Area. Para TWI_ M77_83 se suman las clases ráster 0 y 1.'};
+ if(g==='PENDIENTE'||g==='PEND_SUELO'||p.id===11||p.id===66)return {f:'Pendiente media (%) = (Σ pendiente de celdas válidas) / N',detalle:'Esquema del estadístico MEAN. La herramienta zonal decide qué celdas pertenecen a cada zona.'};
+ if(g==='STRAHLER')return {f:'Si dos tributarios del mismo orden k confluyen → orden k + 1',detalle:'Si los órdenes son diferentes, se conserva el máximo. Se calcula sobre el grafo de la red.'};
+ if(g==='ANTROPICA'&&id===7||g==='ANTROPICA'&&id===130)return {f:'Área (km²) = SHAPE@AREA (m²) / 1.000.000',detalle:'El área de Cuenca_UN corresponde al polígono completo asociado, no a la intersección.'};
+ if(g==='PRINCIPAL'&&id===12||g==='PRINCIPAL'&&id===13)return {f:'Cota (msnm) = '+(id===12?'MAX':'MIN')+' de FillMDT sobre el cauce principal',detalle:'La cota se consulta sobre la trayectoria del cauce y no sobre toda la cuenca.'};
+ if(g==='PRINCIPAL'||g==='RED_TOTAL'||g==='RED_SUELO'||g==='TIPO_TRAMO'||g==='RED_DRENAJE_URB'||g==='VIAS'&& (id===56||id===58||id===60||id===62||id===64||id===68))return {f:'Longitud (km) = Σ longitud de segmentos recortados (m) / 1.000',detalle:'Se usa la geometría física resultante de la intersección, no la longitud íntegra de las entidades originales.'};
+ if(g==='VIAS'&&id===57||g==='VIAS'&&id===59||g==='VIAS'&&id===61||g==='VIAS'&&id===63||g==='VIAS'&&id===65||g==='VIAS'&&id===67)return {f:'Área de calzada = Σ (longitud de segmento × ancho_calz)',detalle:id===61||id===67?'Convertir m² a km² dividiendo entre 1.000.000.':'Expresar la superficie de la vía en m².'};
+ if(g==='N1'||g==='N2_RURAL'||g==='N1_URBANO'||g==='POT'||g==='TEXTURAS')return {f:'Área de clase (km²) = Σ superficies de intersección para la clase '+String(c.valor),detalle:'Para calcular porcentajes se usa la referencia espacial indicada en el método de cada variable.'};
+ if(g==='POMCA_INDICES')return {f:'Polígono asignado = arg máx (área de solape Cuenca_N ∩ polígono POMCA)',detalle:'El índice se copia de la fuente POMCA; no es un índice estimado desde cero.'};
+ if(g==='SERVICIOS_PUBLICOS'||g==='PUNTOS_DRENAJE'||g==='DEP_VIALES'||g==='ESTRUCTURAS')return {f:'N = número de identificadores únicos asignados a la cuenca',detalle:g==='ESTRUCTURAS'?'La consolidación compara la suma de drenajes con TQuebrada y conserva el mayor.':'Los puntos o entidades no se duplican por fragmentos o coincidencia en fronteras.'};
+ if(g==='SOCIAL_ADMIN')return {f:'Área mínima de relación = 10.000 m² (1 ha)',detalle:'Las unidades administrativas se seleccionan por intersección y se ordenan por superficie. No equivale a una relación por FID_R entre capas.'};
+ return {f:p.metodo,detalle:'Operación definida en el catálogo ArcPy; los parámetros exactos se detallan en la sección 2.'};
+}
+function ejemploIlustrativo(p){
+ const g=p.grupo,id=p.id;
+ if(g==='HAND'||g==='TWI')return 'Si una clase ocupase 5 celdas completas de 5 × 5 m, su superficie conceptual sería 5 × 25 = 125 m² = 0,000125 km². El script obtiene el área directamente de Tabulate Area, con la resolución efectiva del ráster, no de esta cuadrícula ilustrativa.';
+ if(g==='STRAHLER')return 'Dos cauces de orden 1 confluyen y originan un cauce de orden 2. Un cauce de orden 2 y otro de orden 1 generan orden 2, no 3. La dirección de los tramos se establece desde la salida topológica.';
+ if(g==='PENDIENTE'||g==='PEND_SUELO'||id===11||id===66)return 'Con tres celdas válidas de pendiente 12 %, 18 % y 30 %, la media simple sería (12 + 18 + 30) / 3 = 20 %. El resultado real procede de las celdas consideradas por Zonal Statistics.';
+ if(g==='POMCA_INDICES')return 'Si la cuenca se superpone 2,0 ha con el polígono POMCA A y 1,2 ha con B, se asignan IUA, IRH e IVH del polígono A. No se calculan nuevamente esos índices.';
+ if(g==='SERVICIOS_PUBLICOS'||g==='PUNTOS_DRENAJE'||g==='DEP_VIALES')return 'Si cinco entidades intersectan una cuenca, pero una corresponde a un identificador ya contado, el resultado es 4 entidades únicas. Los filtros territoriales se aplican según la variable.';
+ if(g==='ESTRUCTURAS')return 'Si Drenaje_Sencillo aporta 8 estructuras, Drenaje_Doble 3 y TQuebrada 9, se conserva max(8 + 3, 9) = 11.';
+ if(g==='VIAS'&&(id===57||id===59||id===61||id===63||id===65||id===67))return 'Una vía recortada a 200 m de longitud y con ancho_calz de 6 m aporta 200 × 6 = 1.200 m² (0,0012 km²) al área de calzada de la categoría.';
+ if(g==='RED_TOTAL'||g==='RED_SUELO'||g==='PRINCIPAL'||g==='TIPO_TRAMO'||g==='RED_DRENAJE_URB'||g==='VIAS')return 'Dos tramos físicos de 120 m y 80 m dentro de la cuenca aportan una longitud total de (120 + 80) / 1.000 = 0,200 km. La clasificación decide a qué campo se asigna.';
+ if(g==='N1'||g==='N2_RURAL'||g==='N1_URBANO'||g==='POT'||g==='TEXTURAS')return 'Si los fragmentos de una clase suman 0,40 km² dentro de una zona de referencia de 2,00 km², su representación es 20 %. Para cada campo se respeta el área denominador definida por el código.';
+ if(g==='SOCIAL_ADMIN')return 'Una comuna con 12.000 m² de superficie coincidente se incluye (supera 1 ha); otra con 8.000 m² se excluye. Si se informan varias comunas, se ordenan por área de superposición.';
+ if(g==='ANTROPICA')return 'Una cuenca natural de 4 km² y una cuenca UN asociada de 5 km² tienen cambio de (5 − 4)/4 × 100 = +25 %. Los polígonos se asocian por nombre y superposición, no por coincidencia de FID_R.';
+ return 'Ejemplo conceptual de consulta: se toma el valor registrado del campo de origen o su geometría, se aplica la operación descrita en el script y se registra el resultado en Cuenca_NC.';
+}
+function documentarParametro(p){
+ const ps=etapas(p),formula=formulaDidactica(p),tools=[...new Set(ps.map(x=>x.tool).filter(Boolean))];
+ // El catálogo original de algunos cálculos indica herramientas empleadas en
+ // funciones auxiliares; se incluyen en el orden de la función documentada.
+ const img1=dibujoSVG(p,0),img2=dibujoSVG(p,1);
+ let out='<p class="visual-intro">Representación esquemática del cálculo <code>'+esc(p.campo)+'</code>. La simbología y las geometrías se han simplificado para explicar las operaciones; no son datos cartográficos de las cuencas.</p>';
+ out+='<div class="visual-grid"><figure class="visual-card"><figcaption>'+esc(tituloDiagrama(p,0))+'</figcaption>'+img1+'</figure><figure class="visual-card"><figcaption>'+esc(tituloDiagrama(p,1))+'</figcaption>'+img2+'</figure></div>';
+ out+='<div class="flow-heading">Secuencia de procesamiento aplicada en ArcPy</div><ol class="flow-list">';
+ for(const s of ps)out+='<li class="flow-item"><strong>'+esc(s.titulo)+'</strong><p>'+esc(s.detalle)+'</p>'+(s.tool?enlaceHerramienta(s.tool):'')+'</li>';
+ out+='</ol>';
+ out+='<div class="diagram-formula"><strong>Expresión o regla de cálculo</strong><code>'+esc(formula.f)+'</code><small>'+esc(formula.detalle)+'</small></div>';
+ out+='<div class="example-mini"><strong>Ejemplo didáctico del procedimiento</strong><p>'+esc(ejemploIlustrativo(p))+'</p><small>Datos hipotéticos únicamente para comprender la operación; el valor real por cuenca se muestra en la sección 4.</small></div>';
+ out+='<div class="tools-box"><h4>Herramientas y referencias oficiales de ArcGIS Pro</h4><p>Selecciona una herramienta para abrir su documentación en el sitio de Esri. Los cálculos complementarios de agrupación, proporción y validación se ejecutan mediante Python/ArcPy.</p><div class="tools-list">';
+ if(tools.length)for(const tool of tools){const h=HERRAMIENTAS[tool];out+='<a href="'+DOC_ESRI+h.ruta+'" rel="noopener noreferrer" target="_blank" title="Abrir documentación de Esri">'+esc(h.nombre)+' ↗</a>';}
+ else out+='<a href="'+DOC_ESRI+HERRAMIENTAS.cursor.ruta+'" rel="noopener noreferrer" target="_blank">Cursor de búsqueda en ArcPy ↗</a>';
+ out+='</div></div><p class="visual-note">Las referencias oficiales explican el comportamiento general de las herramientas; los criterios específicos, combinaciones, excepciones y reglas de calidad corresponden al script del proyecto.</p>';
+ $('visualParametro').innerHTML=out;
+}
+
 const componentes=[...new Set(CATALOGO.map(p=>p.componente))];
 for(const c of componentes){const opt=document.createElement('option');opt.value=c;opt.textContent=c;$('filtroComponente').append(opt);}
 for(const r of CUENCAS){const opt=document.createElement('option');opt.value=String(r.FID_R);opt.textContent=r.NMGCUENCA+' · FID_R '+r.FID_R;$('selectorCuenca').append(opt);}
@@ -145,9 +421,9 @@ function mostrarParametro(campo,move=false){
  $('subtituloParametro').textContent=p.campo+' · Identificador de cálculo '+p.id;
  $('resumenParametro').innerHTML=tarjeta('Campo SIG',p.campo)+tarjeta('Unidad de medida',unidades(p.unidad))+tarjeta('Tipo de dato',p.tipo);
  $('descripcionParametro').innerHTML='<p>'+esc(p.descripcion)+'</p><p class="meta-line">Componente: '+esc(p.componente)+'</p>';
- $('metodoParametro').innerHTML='<p class="meta-line"><b>Insumos cartográficos:</b> '+esc(p.insumos)+'</p><p class="meta-line"><b>Grupo de procesamiento:</b> '+esc(p.grupo)+'</p><p style="margin-top:14px"><b>Procedimiento documentado en ArcPy:</b></p><p class="doc-method">'+esc(p.metodo)+'</p>'+(F[p.campo]?.f?'<div class="formula" aria-label="Expresión del cálculo">'+esc(F[p.campo].f)+'</div>':'');
+ $('metodoParametro').innerHTML='<p class="meta-line"><b>Insumos cartográficos:</b> '+esc(p.insumos)+'</p><p class="meta-line"><b>Grupo de procesamiento:</b> '+esc(p.grupo)+'</p><p style="margin-top:14px"><b>Procedimiento documentado en ArcPy:</b></p><p class="doc-method">'+enlaceMetodo(p.metodo)+'</p>'+(F[p.campo]?.f?'<div class="formula" aria-label="Expresión del cálculo">'+esc(F[p.campo].f)+'</div>':'');
  $('validacionParametro').innerHTML=p.validacion?'<p class="doc-method">'+esc(p.validacion)+'</p>':'<p class="meta-line">Este parámetro no tiene una regla adicional de validación descrita individualmente en el catálogo del script. Se conserva el método de cálculo original; consulte la tabla Validacion_Cuenca_NC para conocer el estado de la ejecución.</p>';
- mostrarEjemplo();mostrarLista();actualizarURL();
+ mostrarEjemplo();documentarParametro(p);mostrarLista();actualizarURL();
  if(move){document.getElementById('detalle').scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function valorEjemplo(valor,p){
