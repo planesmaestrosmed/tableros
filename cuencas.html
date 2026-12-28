@@ -105,6 +105,19 @@ body.ficha-pdf-abierta{overflow:hidden}
 .nota-grafico{font-size:10.5px;color:#677a85;line-height:1.45;margin-top:8px}
 .chartbox.composicion-extensa{height:305px}
 @media(max-width:420px){.selector-graficos{grid-template-columns:1fr}.chartbox.composicion-extensa{height:350px}}
+
+/* Integración con el catálogo metodológico estático del proyecto. */
+.enlace-ayuda-cabecera{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 14px;border-radius:7px;background:#244e65;border:1px solid #9dbeca;color:#fff;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+.enlace-ayuda-cabecera:hover,.enlace-ayuda-cabecera:focus-visible{background:#326a85;color:#fff;outline-offset:3px}
+.kpi-bloque{position:relative;min-width:0}
+.kpi-bloque>.kpi{height:100%;padding-right:38px}
+.enlace-ayuda-variable{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid #afcad8;background:#f4fafc;color:#235e77;font-size:13px;font-weight:700;text-decoration:none;line-height:1;vertical-align:middle}
+.enlace-ayuda-variable:hover,.enlace-ayuda-variable:focus-visible{background:#d8edf6;border-color:#508da9;color:#153f57;outline:2px solid #88b8cb;outline-offset:2px}
+.kpi-bloque>.enlace-ayuda-variable{position:absolute;right:9px;top:10px;z-index:2}
+.celda-variable-ayuda{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.celda-variable-ayuda>span{min-width:0;overflow-wrap:anywhere}
+.celda-variable-ayuda .enlace-ayuda-variable{width:22px;height:22px;font-size:12px}
+@media(max-width:720px){.enlace-ayuda-cabecera{min-height:36px;padding:8px 11px}.kpi-bloque>.kpi{padding-right:34px}}
 </style>
 </head>
 <body>
@@ -112,6 +125,7 @@ body.ficha-pdf-abierta{overflow:hidden}
  <div><h1>Dashboard de Cuencas Hidrográficas</h1><small>Planes Maestros del Sistema Hídrico | Distrito de Medellín</small></div>
  <div class="cabecera-derecha">
   <a class="boton-dashboard-social" href="https://planesmaestrosmed.github.io/tableros/social.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir dashboard social en una nueva pestaña">Ver dashboard social ↗</a>
+  <a id="enlaceAyudaGeneral" class="enlace-ayuda-cabecera" href="ayuda.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir el catálogo de ayuda metodológica en una nueva pestaña">ⓘ Ayuda metodológica ↗</a>
   <div class="sello">Indicadores actualizados: 11/12/2026<br>62 cuencas · 134 campos temáticos · visor con controles</div>
  </div>
 </header>
@@ -120,10 +134,22 @@ body.ficha-pdf-abierta{overflow:hidden}
  <section class="card"><h2>Resumen general</h2><div class="grid-kpis"><div class="kpi"><div class="valor" id="totalCuencas">62</div><div class="detalle">Cuencas con indicadores actualizados</div></div><div class="kpi"><div class="valor" id="areaTotal">—</div><div class="detalle">Área natural acumulada (km²)</div></div></div></section>
  <section class="card"><h2>Consultar una cuenca</h2><label for="buscar">Buscar por nombre o FID_R</label><input id="buscar" type="search" placeholder="Ej.: La Iguaná, 49"><label for="selector">Cuenca hidrográfica</label><select id="selector" aria-label="Seleccionar cuenca"><option value="">Selecciona una cuenca…</option></select><div id="estado">Variables actualizadas a partir del GeoJSON exportado de Cuenca_NC.</div></section>
  <section class="card"><div class="eyebrow">Cuenca seleccionada</div><h2 id="nombreCuenca" style="font-size:17px;margin:5px 0 14px">Selecciona una cuenca</h2><div class="grid-kpis" id="tarjetasKpi">
+ <div class="kpi-bloque" data-kpi-bloque="0">
  <div class="kpi kpi-editable" role="button" tabindex="0" data-kpi="0" title="Haz clic para seleccionar otra variable"><div class="valor" id="areaCuenca">—</div><div class="detalle">Área natural (km²)</div><div class="pista-editar">Cambiar indicador ↗</div></div>
+  <a class="enlace-ayuda-variable" href="ayuda.html?campo=AREA_N_KM2" target="_blank" rel="noopener noreferrer" aria-label="Consultar ayuda metodológica sobre área natural" title="Ver método de cálculo">?</a>
+ </div>
+ <div class="kpi-bloque" data-kpi-bloque="1">
  <div class="kpi kpi-editable" role="button" tabindex="0" data-kpi="1" title="Haz clic para seleccionar otra variable"><div class="valor" id="pendienteCuenca">—</div><div class="detalle">Pendiente media (%)</div><div class="pista-editar">Cambiar indicador ↗</div></div>
+  <a class="enlace-ayuda-variable" href="ayuda.html?campo=PEND_CU_PCT" target="_blank" rel="noopener noreferrer" aria-label="Consultar ayuda metodológica sobre pendiente media" title="Ver método de cálculo">?</a>
+ </div>
+ <div class="kpi-bloque" data-kpi-bloque="2">
  <div class="kpi kpi-editable" role="button" tabindex="0" data-kpi="2" title="Haz clic para seleccionar otra variable"><div class="valor" id="longitudRed">—</div><div class="detalle">Longitud red hidrográfica (km)</div><div class="pista-editar">Cambiar indicador ↗</div></div>
+  <a class="enlace-ayuda-variable" href="ayuda.html?campo=L_RED_KM" target="_blank" rel="noopener noreferrer" aria-label="Consultar ayuda metodológica sobre longitud de la red hidrográfica" title="Ver método de cálculo">?</a>
+ </div>
+ <div class="kpi-bloque" data-kpi-bloque="3">
  <div class="kpi kpi-editable" role="button" tabindex="0" data-kpi="3" title="Haz clic para seleccionar otra variable"><div class="valor" id="densidadDrenaje">—</div><div class="detalle">Densidad drenaje (km/km²)</div><div class="pista-editar">Cambiar indicador ↗</div></div>
+  <a class="enlace-ayuda-variable" href="ayuda.html?campo=DENS_DREN" target="_blank" rel="noopener noreferrer" aria-label="Consultar ayuda metodológica sobre densidad de drenaje" title="Ver método de cálculo">?</a>
+ </div>
  </div>
  <div class="config-kpi" id="configKpi" hidden><div class="fila"><span id="kpiEditando">Seleccionar indicador</span><button type="button" id="cerrarKpi" aria-label="Cerrar selección de indicador">✕</button></div><label for="variableKpi">Variable calculada</label><select id="variableKpi" aria-label="Variable que se mostrará en la tarjeta"></select></div>
  <div class="botonera"><button id="btnExcel" disabled>Descargar ficha Excel (una hoja)</button><button id="btnImprimir" disabled class="secundario">Ficha para imprimir / PDF</button><button id="btnInicio" class="secundario">Volver a Medellín</button></div>
@@ -201,6 +227,26 @@ const formatoPequeno=new Intl.NumberFormat('es-CO',{maximumFractionDigits:10});
 let vista=null,capa=null,GraphicClass=null,GraphicsLayerClass=null,FeatureLayerClass=null,MapClass=null;
 let seleccion=null,graficaAreas=null,graficaCoberturas=null,figuraSeleccion=null,layerResaltado=null;
 let mapaListo=false,ultimoMapaError='La geometría no está disponible.',wmActual=null;
+// Solo los campos presentes en el Diccionario_Cuenca_NC tienen ficha metodológica.
+const CAMPOS_CON_AYUDA=new Set(["AREA_A_KM2","AREA_N_KM2","AREA_UN_KM2","BARRIOS_1","BARRIOS_2","BARRIOS_3","BARRIOS_4","BARRIOS_5","CAMBIO_A_P","COMUNA_1","COMUNA_2","COMUNA_3","COMUNA_4","COMUNA_5","CORREG_1","CORREG_2","CORREG_3","COTA_DES","COTA_NAC","DENS_ALC_KMKM2","DENS_DREN","DENS_URB","FID_R","HAND_01_02_KM2","HAND_02_05_KM2","HAND_05_1_KM2","HAND_0_01_KM2","HAND_GT1_KM2","IRH","IUA","IVH","L_CAN_KM","L_COB_KM","L_NAT_KM","L_PRIN_KM","L_RED_KM","L_RUR_KM","L_SUB_KM","L_URB_KM","N1_AGR_KM2","N1_AGR_P","N1_ART_KM2","N1_ART_P","N1_BOS_KM2","N1_BOS_P","N2_ABI","N2_AGRHET","N2_BOS","N2_CPERM","N2_CTRANS","N2_HERBAR","N2_MIN","N2_PAST","N2_ZVERDE","NMGCUENCA","N_ALIVIADEROS","N_COMUNAS","N_CORREG","N_DEPRIMIDOS","N_DESCARGAS","N_ESTR_HID","ORD_STRAH","PEND_CU_PCT","PEND_PR_P","PEND_RUR_P","PEND_SUB_P","PEND_URB_P","PERIM_N_KM","POT_RUR_KM2","POT_RUR_P","POT_SUB_KM2","POT_SUB_P","POT_URB_KM2","POT_URB_P","P_CAN","P_COB","P_NAT","P_RUR","P_SUB","P_URB","RED_COMB_KM","RED_DREN_KM","RED_LLUV_KM","RED_SAN_KM","SP_ACU_INF","SP_ACU_RUR","SP_ACU_TOT","SP_ACU_URB","SP_ALC_INF","SP_ALC_RUR","SP_ALC_TOT","SP_ALC_URB","SP_ENE_INF","SP_ENE_RUR","SP_ENE_TOT","SP_ENE_URB","TEX_FIN_KM2","TEX_FIN_P","TEX_GRU_KM2","TEX_GRU_P","TEX_MED_KM2","TEX_MED_P","TWI_104_128_KM2","TWI_128_167_KM2","TWI_83_104_KM2","TWI_GT167_KM2","TWI_M77_83_KM2","U_N1_AGR","U_N1_AGR_P","U_N1_ART","U_N1_ART_P","U_N1_BOS","U_N1_BOS_P","VEREDAS_1","VEREDAS_2","VEREDAS_3","V_AM_A_M2","V_AM_L_KM","V_AP_A_M2","V_AP_L_KM","V_AREA_KM2","V_COL_A_KM2","V_COL_L_KM","V_DENSIDAD","V_LOC_A_M2","V_LOC_L_KM","V_LONG_KM","V_PEND_P","V_RUR_A_M2","V_RUR_L_KM"]);
+function urlAyuda(campo=null,fid=null){
+ const url=new URL('ayuda.html',window.location.href);
+ if(campo!==null && CAMPOS_CON_AYUDA.has(campo))url.searchParams.set('campo',campo);
+ if(fid!==null && fid!==undefined && String(fid)!=='')url.searchParams.set('fid',String(fid));
+ return url.href;
+}
+function crearEnlaceAyuda(campo,etiqueta,fid){
+ const enlace=document.createElement('a');
+ enlace.className='enlace-ayuda-variable';enlace.textContent='?';
+ enlace.href=urlAyuda(campo,fid);enlace.target='_blank';enlace.rel='noopener noreferrer';
+ enlace.title='Consultar fuente y método de cálculo';
+ enlace.setAttribute('aria-label','Ayuda metodológica: '+etiqueta);
+ return enlace;
+}
+function actualizarAyudaGeneral(){
+ const enlace=document.getElementById('enlaceAyudaGeneral');
+ if(enlace)enlace.href=urlAyuda(null,seleccion?.FID_R);
+}
 const kpiIds=['areaCuenca','pendienteCuenca','longitudRed','densidadDrenaje'];
 let kpiCampos=['AREA_N_KM2','PEND_CU_PCT','L_RED_KM','DENS_DREN'];
 let kpiEditando=-1;
@@ -214,7 +260,14 @@ function estado(t){$('estado').textContent=t;}
 function estadoMapa(t){$('estadoMapa').textContent=t;}
 function etiquetaCampo(campo){for(const sec of TEMATICAS){const item=sec.items.find(i=>i.campo===campo);if(item)return item.etiqueta+(item.unidad?' ('+item.unidad+')':'');}return campo;}
 function crearOpcionesKpi(){const select=$('variableKpi');select.replaceChildren();for(const seccion of TEMATICAS){const grupo=document.createElement('optgroup');grupo.label=seccion.titulo;for(const it of seccion.items){if(!REGISTROS.some(a=>num(a[it.campo])!==null))continue;const option=document.createElement('option');option.value=it.campo;option.textContent=it.etiqueta+(it.unidad?' ['+it.unidad+']':'');grupo.appendChild(option);}if(grupo.children.length)select.appendChild(grupo);}}
-function refrescarKpi(){for(let i=0;i<4;i++){const campo=kpiCampos[i],card=$('tarjetasKpi').querySelector('[data-kpi="'+i+'"]');$(kpiIds[i]).textContent=seleccion?mostrar(seleccion[campo]):'—';card.querySelector('.detalle').textContent=etiquetaCampo(campo);card.setAttribute('aria-label','Indicador '+(i+1)+': '+etiquetaCampo(campo)+'. Cambiar variable.');}}
+function refrescarKpi(){for(let i=0;i<4;i++){
+ const campo=kpiCampos[i],card=$('tarjetasKpi').querySelector('[data-kpi="'+i+'"]');
+ $(kpiIds[i]).textContent=seleccion?mostrar(seleccion[campo]):'—';
+ card.querySelector('.detalle').textContent=etiquetaCampo(campo);
+ card.setAttribute('aria-label','Indicador '+(i+1)+': '+etiquetaCampo(campo)+'. Cambiar variable.');
+ const enlace=card.parentElement.querySelector('.enlace-ayuda-variable');
+ if(enlace){enlace.href=urlAyuda(campo,seleccion?.FID_R);enlace.setAttribute('aria-label','Ayuda metodológica: '+etiquetaCampo(campo));}
+}actualizarAyudaGeneral();}
 function abrirKpi(i){kpiEditando=i;$('configKpi').hidden=false;$('kpiEditando').textContent='Variable de la tarjeta '+(i+1);$('variableKpi').value=kpiCampos[i];$('variableKpi').focus({preventScroll:true});$('configKpi').scrollIntoView({block:'nearest',behavior:'smooth'});}
 function configurarKpi(){crearOpcionesKpi();$('tarjetasKpi').querySelectorAll('.kpi-editable').forEach(card=>{const idx=Number(card.dataset.kpi);card.addEventListener('click',()=>abrirKpi(idx));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirKpi(idx);}});});$('variableKpi').addEventListener('change',e=>{if(kpiEditando<0)return;kpiCampos[kpiEditando]=e.target.value;refrescarKpi();});$('cerrarKpi').addEventListener('click',()=>{ $('configKpi').hidden=true;kpiEditando=-1;});}
 function advertirCapa(texto){const el=$('diagnosticoCapa');el.textContent=texto;el.classList.toggle('mostrar',Boolean(texto));}
@@ -227,8 +280,26 @@ function buscarLista(){
  for(const a of actuales){const op=document.createElement('option');op.value=normalizarId(a.FID_R);op.textContent=a.NMGCUENCA+' (FID_R '+a.FID_R+')';select.append(op);}
  select.value=seleccion&&actuales.includes(seleccion)?normalizarId(seleccion.FID_R):'';
 }
-function construirTematicas(a){const cont=$('listadoTemas');cont.replaceChildren();for(let i=0;i<TEMATICAS.length;i++){const sec=TEMATICAS[i];const details=document.createElement('details');details.className='tema';if(i<2)details.open=true;const summary=document.createElement('summary');summary.textContent=sec.titulo+' ('+sec.items.length+')';details.append(summary);const wrapper=document.createElement('div');wrapper.className='tabla-scroll';const table=document.createElement('table');const tb=document.createElement('tbody');for(const item of sec.items){const tr=document.createElement('tr');for(const txt of [item.etiqueta,mostrar(a[item.campo]),item.unidad]){const td=document.createElement('td');td.textContent=txt;tr.append(td);}tb.append(tr);}table.append(tb);wrapper.append(table);details.append(wrapper);
- cont.append(details);}}
+function construirTematicas(a){
+ const cont=$('listadoTemas');cont.replaceChildren();
+ for(let i=0;i<TEMATICAS.length;i++){
+  const sec=TEMATICAS[i],details=document.createElement('details');details.className='tema';
+  if(i<2)details.open=true;
+  const summary=document.createElement('summary');summary.textContent=sec.titulo+' ('+sec.items.length+')';details.append(summary);
+  const wrapper=document.createElement('div');wrapper.className='tabla-scroll';
+  const table=document.createElement('table');const tb=document.createElement('tbody');
+  for(const item of sec.items){
+   const tr=document.createElement('tr');
+   const tdNombre=document.createElement('td');const conjunto=document.createElement('span');conjunto.className='celda-variable-ayuda';
+   const nombre=document.createElement('span');nombre.textContent=item.etiqueta;conjunto.append(nombre);
+   if(CAMPOS_CON_AYUDA.has(item.campo))conjunto.append(crearEnlaceAyuda(item.campo,item.etiqueta,a.FID_R));
+   tdNombre.append(conjunto);tr.append(tdNombre);
+   for(const txt of [mostrar(a[item.campo]),item.unidad]){const td=document.createElement('td');td.textContent=txt;tr.append(td);}
+   tb.append(tr);
+  }
+  table.append(tb);wrapper.append(table);details.append(wrapper);cont.append(details);
+ }
+}
 // Catálogo de variables existentes: no se calculan indicadores nuevos.
 const GRUPOS_BARRAS=[
  {nombre:'Características físicas',variables:[
